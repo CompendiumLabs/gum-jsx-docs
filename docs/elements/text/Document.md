@@ -29,6 +29,10 @@ top-level collection, like [Video](./Video.md), rather than a layout element;
 its direct children must be Pages (including Slides), and it cannot be nested
 inside one.
 
+For a sequence generated from one [Interact](Interact.md), map the page
+numbers to `model.render({ page })` and use the resulting pages as children.
+See [The area of a circle](../../gallery/text/circle_area.md).
+
 Save the example as `talk.jsx` to export the entire document or one page:
 
 ```sh

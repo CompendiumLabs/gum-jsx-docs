@@ -9,6 +9,9 @@ Compose graphable children with linear axes, grid lines, measured tick labels,
 axis titles, an optional legend, and an optional background. Limits follow
 [Graph](./Graph.md); inferred limits have no padding unless `padding` is supplied.
 
+For a draggable annotation, use [Interact](Interact.md) with fixed limits and a
+`handle` on a direct child. See the [curve probe](../../gallery/text/plot_probe.md).
+
 | Property | Default | Meaning |
 |---|---|---|
 | `coord` | Inferred | `[xmin, ymin, xmax, ymax]` shorthand for both limits |

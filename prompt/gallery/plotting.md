@@ -11,6 +11,10 @@ Start from one of these when the request calls for a chart with axes and labels.
 
 ---
 
+{{{plot_probe}}}
+
+---
+
 {{{slick_bars}}}
 
 ---

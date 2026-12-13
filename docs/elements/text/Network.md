@@ -21,6 +21,10 @@ one a unique `id`, and use that ID in an edge's `start` and `end`. Edges may
 appear before their nodes in the source. Source order remains paint order; put
 edges first to paint them behind nodes.
 
+In an [Interact](Interact.md), give a positioned node a `handle` and set
+fixed network limits. Dragging the node reroutes the edges, as in
+[network routing](../../gallery/text/network_drag.md).
+
 Edges meet the visible outline of boxes, frames, rectangles, squares, circles,
 and ellipses, including rounded corners. Every other element connects at the
 rectangle of its allocation. A [TitleFrame](./TitleFrame.md)'s outline spans its

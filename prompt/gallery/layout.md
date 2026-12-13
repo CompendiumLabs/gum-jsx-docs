@@ -24,6 +24,10 @@
 
 ---
 
+{{{space_planner}}}
+
+---
+
 {{{stack_alignment}}}
 
 ---

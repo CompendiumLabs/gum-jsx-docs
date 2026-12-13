@@ -12,6 +12,10 @@
 
 ---
 
+{{{network_drag}}}
+
+---
+
 {{{network_shapes}}}
 
 ---

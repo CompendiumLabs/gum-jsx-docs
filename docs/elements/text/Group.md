@@ -24,6 +24,7 @@ Children paint in source order, so put backgrounds and connectors before labels.
 | Direct child prop | Default | Meaning |
 |---|---|---|
 | `pos` | `[0, 0]` | Anchor location as `[x, y]` or `{x, y}` lengths; fractions use the whole **Group** |
+| `handle` | — | [Interact](Interact.md) drag handle at a numeric fractional `pos` |
 | `anchor` | `"center"` with `pos`; `"start"` without | Point on the child's allocated rectangle placed at `pos` |
 | `width` / `height` | — | Child's preferred size; fractions use the whole **Group** |
 

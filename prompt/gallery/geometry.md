@@ -4,7 +4,15 @@
 
 ---
 
+{{{bezier_handles}}}
+
+---
+
 {{{cell_diagram}}}
+
+---
+
+{{{circle_area}}}
 
 ---
 
@@ -13,6 +21,10 @@
 ---
 
 {{{neon_rose}}}
+
+---
+
+{{{panel_dimensions}}}
 
 ---
 

@@ -33,9 +33,10 @@ const entries = [
 const commonOnlyElements = new Set(['Spacer', 'Span'])
 const bindings = { ...core, ...math, ...maps, Video }
 
-// Documents and videos are top-level collections of ordinary layout elements.
+// Top-level components can also produce one or more ordinary elements.
 function is_component(value: unknown): boolean {
-  return value === Video || value === core.Document || (typeof value === 'function' && value.prototype instanceof core.Element)
+  return value === Video || value === core.Document || value === core.Interact
+    || (typeof value === 'function' && value.prototype instanceof core.Element)
 }
 
 for (const [name, value] of Object.entries(bindings)) {
@@ -128,6 +129,15 @@ for (const { name, title, dir, collection } of entries) {
   // Expose fixtures by filename, matching the browser docs shims.
   const scope = file_loaders(join(guidesDir, 'data', name + '.jsx'))
   let element: unknown = evaluator.evaluate(code, { name: file, scope })
+  if (element instanceof core.Interact) {
+    const model = element
+    const { fragment } = core.layout_element(model, { pass })
+    for (const grip of model.grips(fragment)) {
+      const values = model.drag(grip.name, grip.unmap(grip.point))
+      checkGeometry(core.layout_element(model.render(values), { pass }).fragment, file)
+    }
+    element = model.render()
+  }
   // Check the timeline at its start, middle, and end, then resize its first frame.
   if (element instanceof Video) {
     const video = element

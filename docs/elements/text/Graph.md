@@ -26,6 +26,10 @@ of each inferred data span; explicit limits stay exact.
 Empty axes use [0,1]. A singleton expands by `max(0.5, 5% of its magnitude)`;
 explicit equal endpoints are errors.
 
+In an [Interact](Interact.md), a direct child with numeric `pos` can declare
+a `handle`. Use fixed Cartesian limits so that dragging always maps back to
+the same data coordinates.
+
 Padding uses the same side and axis shorthands as [Box](./Box.md): a scalar,
 `[h, v]`, `[t, b, l, r]`, or an object with `h`/`v`, `t`/`b`/`l`/`r`, or full
 side names. Full names override short names, which override axis defaults;
