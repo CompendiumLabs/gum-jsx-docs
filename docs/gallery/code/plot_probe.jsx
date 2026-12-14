@@ -4,7 +4,6 @@ const signal = x => 2 * sin(x) * exp(-x / 8)
 return (
   <Interact
     params={{ time: { value: 4.5, min: 0, max: 12, step: 0.1 } }}
-    handles={{ probe: ([x]) => ({ time: x }) }}
     render={({ time }) => {
       const value = signal(time)
       const point = [time, value]
@@ -23,7 +22,10 @@ return (
             >
               {`${time.toFixed(1)} s, ${value.toFixed(2)}`}
             </TextBox>
-            <Circle pos={point} width={px(15)} fill="#ef702c" stroke={none} handle="probe" />
+            <Circle
+              pos={point} width={px(15)} fill="#ef702c" stroke={none}
+              handle={([x]) => ({ time: x })}
+            />
           </Plot>
         </Page>
       )

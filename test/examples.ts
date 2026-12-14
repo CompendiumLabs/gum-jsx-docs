@@ -104,7 +104,9 @@ checkLinks(join(packageRoot, 'README.md'))
 let drawings = 0
 const fonts = math.createMathFonts()
 const evaluator = new core.Evaluator({ scope: { ...math, ...maps, Video } })
-const pass = new core.LayoutPass({ fonts: { value: fonts, version: fonts.version } })
+const resources = { fonts: { value: fonts, version: fonts.version } }
+const pass = new core.LayoutPass(resources)
+const preview = new core.LayoutPass({ ...resources, interactive: { value: true, version: 1 } })
 for (const { name, title, dir, collection } of entries) {
   const code = collection.code[name]!
   const text = collection.text[name]!
@@ -131,9 +133,9 @@ for (const { name, title, dir, collection } of entries) {
   let element: unknown = evaluator.evaluate(code, { name: file, scope })
   if (element instanceof core.Interact) {
     const model = element
-    const { fragment } = core.layout_element(model, { pass })
+    const { fragment } = core.layout_element(model, { pass: preview })
     for (const grip of model.grips(fragment)) {
-      const values = model.drag(grip.name, grip.unmap(grip.point))
+      const values = model.drag(grip, grip.unmap(grip.point))
       checkGeometry(core.layout_element(model.render(values), { pass }).fragment, file)
     }
     element = model.render()

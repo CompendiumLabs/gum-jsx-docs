@@ -13,7 +13,6 @@ at its declared values.
 |---|---|---|
 | `params` | Required | Named numeric inputs, each with `value` and optional `min`, `max` and `step` |
 | `render` | Required | Function of the current values returning one Gum element |
-| `handles` | `{}` | Each handle name maps to a pair of parameter names or an inverse function |
 
 Set both bounds for a slider. A step counts from `min` or from zero if
 there is no lower bound. Choose a finite default within bounds and on the
@@ -27,21 +26,28 @@ changes. Exports use the saved source. Reloading discards previews.
 
 ## Dragging
 
-Put `handle="bob"` on a positioned child and supply `handles.bob`. Studio
-places the grip at the child's `pos`. The inverse takes `([x, y], start)`.
-The point uses the same units as `pos`, and `start` holds the parameter
-values at pointer down. Use fractions in a [Group](Group.md), as in the
+Give a positioned child a `handle` to make the element itself draggable.
+Its size, fill, stroke and contents are ordinary Gum styles. You can grab
+anywhere on the element. The point passed to the updater follows its
+`pos`, so grabbing the edge of a node keeps that edge under the pointer.
+
+- `handle={["x", "y"]}` writes the two coordinates directly to the named
+  inputs. See [network routing](../../gallery/text/network_drag.md).
+- `handle={([x]) => ({ time: x })}` returns just the inputs to change.
+  The [curve probe](../../gallery/text/plot_probe.md) ignores vertical
+  motion and computes the height from the curve.
+- `interactive-only` shows a positioned child only while dragging is
+  enabled in Studio. Use it for a control like the square in
+  [panel dimensions](../../gallery/text/panel_dimensions.md). Ordinary
+  draggable elements remain visible in static output.
+
+The updater receives `([x, y], start)` in the same numeric units as `pos`.
+Use fractions in a [Group](Group.md), as in the
 [space planner](../../gallery/text/space_planner.md), or data units in a
 Cartesian [Graph](Graph.md), [Plot](Plot.md) or [Network](Network.md) with
-fixed limits. The grip stays out of exports.
-
-For direct position updates use `handles={{ dot: ["x", "y"] }}`. It maps
-the horizontal and vertical coordinates to the two named parameters. Try
-[network routing](../../gallery/text/network_drag.md) or
-[panel dimensions](../../gallery/text/panel_dimensions.md).
-Use a function for constraints like the [curve probe](../../gallery/text/plot_probe.md),
-which takes only the horizontal coordinate. The arrow keys nudge a focused
-ring. Shift increases the distance.
+fixed limits. Both `start` and the variables captured by the updater come
+from the beginning of the drag. Use the arrow keys to nudge a focused
+element. Hold Shift for larger steps.
 
 The pendulum converts angle and length to a point. Dragging runs the inverse
 calculation using `atan2` and `hypot`. Omit `length` from the update to make

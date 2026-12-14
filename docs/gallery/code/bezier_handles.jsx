@@ -11,10 +11,6 @@ return (
       x2: { value: 8, min: 0, max: 10 },
       y2: { value: 1, min: 0, max: 6 },
     }}
-    handles={{
-      first: ["x1", "y1"],
-      second: ["x2", "y2"],
-    }}
     render={({ t, x1, y1, x2, y2 }) => {
       const controls = [[0, 1], [x1, y1], [x2, y2], [10, 5]]
       const a = next(controls, t)
@@ -33,8 +29,14 @@ return (
             ))}
             <Polyline points={linspace(0, 1, 129).map(curve)} fill={none} stroke={slate} stroke-width={px(4)} />
             <Points points={controls} point-size={px(12)} fill={slate} stroke={none} />
-            <Circle pos={controls[1]} width={px(16)} fill={blue} stroke={none} handle="first" />
-            <Circle pos={controls[2]} width={px(16)} fill={blue} stroke={none} handle="second" />
+            <Circle
+              pos={controls[1]} width={px(16)} fill={blue} stroke={none}
+              handle={["x1", "y1"]}
+            />
+            <Circle
+              pos={controls[2]} width={px(16)} fill={blue} stroke={none}
+              handle={["x2", "y2"]}
+            />
             <Circle pos={curve(t)} width={px(20)} fill={red} stroke={white} stroke-width={px(3)} />
             <Text pos={[0, 6]} anchor="start" font-family={mono} font-size={px(20)}>
               {`t = ${t.toFixed(2)}`}

@@ -5,7 +5,6 @@ return (
       x: { value: 5, min: 3.3, max: 6.7, step: 0.1 },
       y: { value: 3.5, min: 1.8, max: 4.7, step: 0.1 },
     }}
-    handles={{ join: ["x", "y"] }}
     render={({ x, y }) => (
       <Page width={px(760)} height={px(420)} font-size={px(20)}>
         <Network
@@ -22,7 +21,7 @@ return (
             Customers
           </Node>
           <Node
-            id="join" handle="join" pos={[x, y]} anchor={["center", "start"]}
+            id="join" pos={[x, y]} handle={["x", "y"]}
             padding={em(0.9)} background={slate} border-color={slate} color={white}
           >
             Join

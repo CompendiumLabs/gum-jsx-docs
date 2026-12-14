@@ -1,4 +1,4 @@
-// Drag the wall junction to divide a 10 m by 6 m studio into three zones.
+// Drag the horizontal wall to divide a 10 m by 6 m studio into three zones.
 const Room = ({ name, color, x, y, w, h }) => (
   <Group pos={[x, y]} anchor="start" width={w} height={h}>
     <Rect fill={interp(white, color, 0.12)} stroke={none} />
@@ -14,9 +14,6 @@ return (
     params={{
       width: { value: 6, min: 3, max: 7, step: 0.1 },
       depth: { value: 2.5, min: 2, max: 4, step: 0.1 },
-    }}
-    handles={{
-      wall: ([x, y]) => ({ width: 10 * x, depth: 6 * y }),
     }}
     render={({ width, depth }) => {
       const x = width / 10
@@ -34,7 +31,8 @@ return (
               <Room name="Meeting" color={green} x={x} y={y} w={1 - x} h={1 - y} />
               <Rect pos={[x, 0.5]} width={px(4)} height={1} fill={slate} stroke={none} />
               <Rect
-                pos={[x, y]} anchor={["start", "center"]} handle="wall"
+                pos={[x, y]} anchor={["start", "center"]}
+                handle={([u, v]) => ({ width: 10 * u, depth: 6 * v })}
                 width={1 - x} height={px(4)} fill={slate} stroke={none}
               />
               <Rect fill={none} stroke-width={px(6)} />

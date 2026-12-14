@@ -28,9 +28,10 @@ a page for an image with `--page 2`. Page replaces the former Svg element.
 For an adjustable drawing, return a top-level [Interact](references/elements/Interact.md)
 with numeric `params` and a `render` function returning one element. Give each
 input a literal `value` and optional `min`, `max` and `step`. Studio exposes
-these in Params. Pair a positioned child's `handle="dot"` with
-`handles={{ dot: ["x", "y"] }}` for direct coordinate updates or use an
-inverse function for constraints. Static output uses the defaults.
+these in Params. Make a positioned child draggable with
+`handle={["x", "y"]}` or an updater like `handle={([x]) => ({ time: x })}`.
+Style the element itself. Add `interactive-only` to a positioned control
+to omit it from static output. Static output uses the defaults.
 
 Gum source runs as a function body, not an imported module. Do not put static
 imports in an evaluated `.jsx` file. JSX attribute dashes become underscores:

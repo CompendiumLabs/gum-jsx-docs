@@ -5,7 +5,7 @@ description: "Drag a partition to divide a studio into three rooms."
 
 # Studio space planner
 
-Drag the junction of the two walls. Moving right widens the workshop.
+Drag anywhere on the horizontal wall. Moving right widens the workshop.
 Moving down gives the office more space. The total stays at 60 m².
 
 The horizontal wall doubles as a handle. Its left edge sits at `[x, y]`

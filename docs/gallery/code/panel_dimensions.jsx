@@ -5,7 +5,6 @@ return (
       width: { value: 110, min: 50, max: 140, step: 1 },
       height: { value: 60, min: 25, max: 80, step: 1 },
     }}
-    handles={{ corner: ["width", "height"] }}
     render={({ width, height }) => (
       <Page width={px(720)} height={px(460)} font-size={px(19)} color={slate}>
         <Graph xlim={[-30, 150]} ylim={[-25, 90]} stroke={slate}>
@@ -26,7 +25,10 @@ return (
           <Arrow from={[-8, 0]} to={[-8, height]} start-head head-size={px(8)} />
           <Text pos={[width / 2, -16]}>{`${width} cm`}</Text>
           <Text pos={[-19, height / 2]}>{`${height} cm`}</Text>
-          <Circle pos={[width, height]} handle="corner" width={px(14)} fill={blue} stroke={none} />
+          <Square
+            pos={[width, height]} width={px(16)} fill={blue} stroke={white} stroke-width={px(2)}
+            handle={["width", "height"]} interactive-only
+          />
         </Graph>
       </Page>
     )}
