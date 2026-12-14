@@ -5,7 +5,7 @@ const next = (points, t) => points.slice(1).map((p, i) => blend(points[i], p, t)
 return (
   <Interact
     params={{
-      t: { value: 0.38, min: 0, max: 1, step: 0.01 },
+      t: { value: 0.7, min: 0, max: 1, step: 0.01 },
       x1: { value: 2, min: 0, max: 10 },
       y1: { value: 5, min: 0, max: 6 },
       x2: { value: 8, min: 0, max: 10 },

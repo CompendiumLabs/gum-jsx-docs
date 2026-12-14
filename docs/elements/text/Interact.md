@@ -46,8 +46,8 @@ Use fractions in a [Group](Group.md), as in the
 [space planner](../../gallery/text/space_planner.md), or data units in a
 Cartesian [Graph](Graph.md), [Plot](Plot.md) or [Network](Network.md) with
 fixed limits. Both `start` and the variables captured by the updater come
-from the beginning of the drag. Use the arrow keys to nudge a focused
-element. Hold Shift for larger steps.
+from the beginning of the drag. To adjust values with the keyboard, use
+the fields or sliders in **Params**.
 
 The pendulum converts angle and length to a point. Dragging runs the inverse
 calculation using `atan2` and `hypot`. Omit `length` from the update to make
