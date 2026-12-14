@@ -37,7 +37,10 @@ return (
               pos={controls[2]} width={px(16)} fill={blue} stroke={none}
               handle={["x2", "y2"]}
             />
-            <Circle pos={curve(t)} width={px(20)} fill={red} stroke={white} stroke-width={px(3)} />
+            <Circle
+              pos={curve(t)} width={px(20)} fill={red} stroke={white} stroke-width={px(3)}
+              handle={([x, _]) => ({ t: x/10 })}
+            />
             <Text pos={[0, 6]} anchor="start" font-family={mono} font-size={px(20)}>
               {`t = ${t.toFixed(2)}`}
             </Text>

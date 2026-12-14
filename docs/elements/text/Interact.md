@@ -51,8 +51,10 @@ element. Hold Shift for larger steps.
 
 The pendulum converts angle and length to a point. Dragging runs the inverse
 calculation using `atan2` and `hypot`. Omit `length` from the update to make
-the bob follow a circular arc. See [Bézier handles](../../gallery/text/bezier_handles.md)
-for two independently draggable points.
+the bob follow a circular arc. [Iris](../../gallery/text/iris.md) uses a
+similar calculation to twist and stretch 36 petals with one drag. See
+[Bézier handles](../../gallery/text/bezier_handles.md) for two independently
+draggable points.
 
 ## Reusing a drawing
 

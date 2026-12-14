@@ -1,4 +1,4 @@
-// Drag the horizontal wall to divide a 10 m by 6 m studio into three zones.
+// Drag either interior wall to resize the rooms in a 10 m by 6 m studio.
 const Room = ({ name, color, x, y, w, h }) => (
   <Group pos={[x, y]} anchor="start" width={w} height={h}>
     <Rect fill={interp(white, color, 0.12)} stroke={none} />
@@ -29,11 +29,15 @@ return (
               <Room name="Workshop" color={blue} x={0} y={0} w={x} h={1} />
               <Room name="Office" color={yellow} x={x} y={0} w={1 - x} h={y} />
               <Room name="Meeting" color={green} x={x} y={y} w={1 - x} h={1 - y} />
-              <Rect pos={[x, 0.5]} width={px(4)} height={1} fill={slate} stroke={none} />
               <Rect
-                pos={[x, y]} anchor={["start", "center"]}
-                handle={([u, v]) => ({ width: 10 * u, depth: 6 * v })}
+                id="horizontal wall" pos={[x, y]} anchor={["start", "center"]}
                 width={1 - x} height={px(4)} fill={slate} stroke={none}
+                handle={([, v]) => ({ depth: 6 * v })}
+              />
+              <Rect
+                id="vertical wall" pos={[x, 0.5]}
+                width={px(4)} height={1} fill={slate} stroke={none}
+                handle={([u]) => ({ width: 10 * u })}
               />
               <Rect fill={none} stroke-width={px(6)} />
               <Text pos={[x / 2, 1.08]}>{`${width.toFixed(1)} m`}</Text>
