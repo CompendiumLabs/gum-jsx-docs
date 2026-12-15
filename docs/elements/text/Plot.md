@@ -33,6 +33,7 @@ For a draggable annotation, use [Interact](Interact.md) with fixed limits and a
 | `border-width` | `px(0)` | Data-area border thickness |
 | `border-color` | `"theme:border"` | Data-area border paint |
 | `clip` | `true` | Clip data marks to the data area |
+| `drag` | — | [Drag the data area](../../guides/text/dragging.md) in graph units, excluding the axes and margins |
 | `axis-*` / `xaxis-*` / `yaxis-*` | — | Flat **Axis** option overrides |
 | `tick-*` / `label-*` | — | Shared generated tick and label styles |
 | `title-*` / `xlabel-*` / `ylabel-*` | — | Generated title text options |

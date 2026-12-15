@@ -30,6 +30,9 @@ with numeric `params` and a `render` function returning one element. Give each
 input a literal `value` and optional `min`, `max` and `step`. Studio exposes
 these in Params. Make a positioned child draggable with
 `handle={["x", "y"]}` or an updater like `handle={([x]) => ({ time: x })}`.
+Use `drag={([dx, dy], start) => ...}` on a canvas for total movement since
+pointer down in child coordinates (Group fractions or Cartesian data units).
+See [Dragging](references/guides/dragging.md) for panning under a point handle.
 Style the element itself. Add `interactive-only` to a positioned control
 to omit it from static output. Static output uses the defaults.
 

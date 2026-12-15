@@ -14,6 +14,7 @@ description: "A finite canvas with data coordinates and an optional projection."
 | `flip-y` | `true` | Reverse vertical screen mapping for Cartesian y-up coordinates |
 | `padding` | `0` | Inferred-limit fractions: scalar, side/axis object, `[h, v]`, or `[t, b, l, r]` |
 | `clip` | `false` | Clip children to the graph frame |
+| `drag` | — | [Interact](Interact.md) updater for displacement in Cartesian data units |
 | `projection` | None | Pure record-to-record callback returning `{x, y}` or `null`, or a core `Projection` |
 
 A finite canvas with a linear data coordinate system by default. **Graph** infers limits from
@@ -28,7 +29,9 @@ explicit equal endpoints are errors.
 
 In an [Interact](Interact.md), a direct child with numeric `pos` can declare
 a `handle`. Use fixed Cartesian limits so that dragging always maps back to
-the same data coordinates.
+the same data coordinates. Use `drag` on the graph to
+[pan the view](../../guides/text/dragging.md). For a custom projection,
+put `drag` on a surrounding [Group](Group.md) to get fractional movement.
 
 Padding uses the same side and axis shorthands as [Box](./Box.md): a scalar,
 `[h, v]`, `[t, b, l, r]`, or an object with `h`/`v`, `t`/`b`/`l`/`r`, or full

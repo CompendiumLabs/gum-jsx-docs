@@ -20,6 +20,7 @@ Children paint in source order, so put backgrounds and connectors before labels.
 | Property | Default | Meaning |
 |---|---|---|
 | `clip` | `false` | Clip child paint to the **Group** rectangle |
+| `drag` | — | [Interact](Interact.md) updater for displacement in fractions of the canvas width and height |
 
 | Direct child prop | Default | Meaning |
 |---|---|---|

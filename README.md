@@ -327,8 +327,9 @@ Start with [Making maps](./docs/guides/text/maps.md) for a source-to-annotation
 walkthrough, then use the [GeoMap reference](./docs/elements/text/GeoMap.md) for
 the full property list and helper details.
 
-The Maps category contains six standalone figures backed by `@gum-jsx/maps`:
+The Maps category includes these standalone figures backed by `@gum-jsx/maps`.
 
+- [The first circumnavigation](./docs/gallery/text/globe_drag.md) follows Magellan and Elcano on a draggable orthographic globe.
 - [World countries](./docs/gallery/text/world_choropleth.md): ID-keyed country fills and shared borders.
 - [Projection gallery](./docs/gallery/text/projection_gallery.md): four projections of the same atlas.
 - [US states](./docs/gallery/text/us_states.md): FIPS IDs and Albers USA insets.

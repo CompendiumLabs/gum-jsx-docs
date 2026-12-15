@@ -13,6 +13,7 @@ description: "Network lays out and places its nodes before connecting them with 
 | `flip-x` / `flip-y` | `false` / `true` | Horizontal reversal and Cartesian y-up mapping |
 | `padding` | `0.2` | Fraction of each inferred span added on either side |
 | `clip` | `false` | Clip painting to the network canvas |
+| `drag` | — | [Interact](Interact.md) updater for displacement in network coordinates |
 
 **Network** lays out and places its nodes before connecting them with
 [Edge](./Edge.md). Any element with an `id` is a node: a [Node](./Node.md) label,

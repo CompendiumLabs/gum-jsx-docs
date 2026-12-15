@@ -9,6 +9,7 @@ description: "Combine bars, axes, labels, and other plot features in one chart."
 |---|---|---|
 | `coord` | Inferred | `[xmin, ymin, xmax, ymax]` shorthand for both limits |
 | `xlim` / `ylim` | Inferred | Directed data limits |
+| `drag` | — | [Interact](Interact.md) updater for displacement in data units inside the plot area |
 | `flip-x` / `flip-y` | `false` / `true` | Reverse horizontal or vertical screen mapping |
 | `padding` | `0` | Inferred-limit fractions: scalar, side/axis object, `[h, v]`, or `[t, b, l, r]` |
 | `values` | `[]` | Bar endpoints |

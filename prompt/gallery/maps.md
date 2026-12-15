@@ -8,6 +8,10 @@
 
 ---
 
+{{{globe_drag}}}
+
+---
+
 {{{globe_markers}}}
 
 ---

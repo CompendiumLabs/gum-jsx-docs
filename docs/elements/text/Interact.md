@@ -24,7 +24,23 @@ If a gesture changes a computed value or would leave the saved drawing invalid,
 the whole change stays in preview. Use **Revert preview** to clear temporary
 changes. Exports use the saved source. Reloading discards previews.
 
-## Dragging
+## Drag a canvas
+
+Give a canvas `drag={([dx, dy], start) => ...}` to start a gesture anywhere
+in its frame. The updater receives the total displacement since pointer down
+and returns the inputs to change. Both the coordinate frame and the starting
+values stay fixed throughout the gesture.
+
+- A [Group](Group.md) uses fractions of its width and height, positive right and down.
+- A Cartesian [Graph](Graph.md), [Plot](Plot.md), [BarPlot](BarPlot.md) or
+  [Network](Network.md) uses data units, including axis flips and reversed
+  limits. Plot margins are outside the drag area.
+
+For example, `drag={([dx, dy]) => ({ cx: cx - dx, cy: cy - dy })}` pans a
+view centered at `[cx, cy]`. A positioned handle takes priority. Try
+[dragging the grid and the point](../../guides/text/dragging.md).
+
+## Drag a positioned element
 
 Give a positioned child a `handle` to make the element itself draggable.
 Its size, fill, stroke and contents are ordinary Gum styles. You can grab
