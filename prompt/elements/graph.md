@@ -13,6 +13,10 @@ space for labels in the surrounding layout.
 
 ---
 
+{{{GraphGroup}}}
+
+---
+
 {{{Axis}}}
 
 ---
