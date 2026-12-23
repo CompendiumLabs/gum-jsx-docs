@@ -15,14 +15,18 @@ description: "A connection rendered with Arrow's shaft, heads, and paint options
 | `curve` | `true` unless radius is set | Smooth route with endpoint tangents normal to the node boundaries |
 | `radius` | `0` | Rounded polyline corners in px/em/fractional lengths |
 | `gap` | `0` | Distance from each boundary to the arrow endpoint |
+| `label` | — | Measured string, number, or element badge placed along the route |
+| `side` | Automatic | Preferred outer bypass side in **Flow**: `"top"`, `"right"`, `"bottom"`, or `"left"` |
 | `start-head` / `end-head` | `false` / `true` | Arrowheads at the respective endpoints |
 | `head-size` | `px(9)` | Arrowhead length |
 
 A connection rendered with [Arrow](./Arrow.md)'s shaft, heads, and paint options.
-It must be a direct child of [Network](./Network.md), where `start` and `end` resolve
+It must be a direct child of [Network](./Network.md) or [Flow](./Flow.md) (including
+inside a [Cluster](./Cluster.md)), where `start` and `end` resolve
 against the completed placements of identified elements, whether [Node](./Node.md)
 or anything else. Passing an element uses its ID; it does not add that element to
-the diagram.
+the diagram. Style an optional `label` badge with `label-*` scoped props such as
+`label-color`, `label-background`, `label-border-color`, and `label-border-radius`.
 
 Automatic sides face the other node, or the nearest intermediate waypoint when
 one is provided. Side names are local to each node, so a rotated node's `"top"`

@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path'
 import * as core from '@gum-jsx/core'
 import * as math from '@gum-jsx/math'
 import * as maps from '@gum-jsx/maps'
+import * as net from '@gum-jsx/net'
 import { Video, create_renderer } from '@gum-jsx/mp4'
 import { file_loaders } from '../../gum-jsx-cli/src/files'
 import { elementsDir, guidesDir, galleryDir, packageRoot, listElements, listGuides, listGallery,
@@ -31,7 +32,7 @@ const entries = [
   ...listGallery().map(entry => ({ ...entry, dir: galleryDir, collection: gallery })),
 ]
 const commonOnlyElements = new Set(['Spacer', 'Span'])
-const bindings = { ...core, ...math, ...maps, Video }
+const bindings = { ...core, ...math, ...maps, ...net, Video }
 
 // Top-level components can also produce one or more ordinary elements.
 function is_component(value: unknown): boolean {
@@ -103,7 +104,7 @@ const canvas = { width: 640, height: 480 }
 checkLinks(join(packageRoot, 'README.md'))
 let drawings = 0
 const fonts = math.createMathFonts()
-const evaluator = new core.Evaluator({ scope: { ...math, ...maps, Video } })
+const evaluator = new core.Evaluator({ scope: { ...math, ...maps, ...net, Video } })
 const resources = { fonts: { value: fonts, version: fonts.version } }
 const pass = new core.LayoutPass(resources)
 const preview = new core.LayoutPass({ ...resources, interactive: { value: true, version: 1 } })

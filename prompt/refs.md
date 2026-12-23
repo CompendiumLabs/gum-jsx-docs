@@ -33,10 +33,11 @@ Useful starting points:
   [map routes](references/gallery/map_routes.md) for a sampled Arrow.
   [Filtering and bounds](references/gallery/filtered_region.md) combines source
   `ids` selection with `bounds={[west, south, east, north]}`.
-- Diagrams: [Network](references/elements/Network.md) connects named
-  [Node](references/elements/Node.md) frames, or any element with an `id`, using
-  [Edge](references/elements/Edge.md).
-  It does not automatically arrange nodes or avoid obstacles.
+- Diagrams: [Flow](references/elements/Flow.md) automatically ranks, groups
+  ([Cluster](references/elements/Cluster.md)), and routes connections between
+  [Node](references/elements/Node.md) frames or any element with an `id` using
+  [Edge](references/elements/Edge.md); [Network](references/elements/Network.md)
+  connects explicitly positioned nodes.
   Use [Overlay](references/elements/Overlay.md) for annotations around a measured base.
 - Text and math: [Text](references/elements/Text.md),
   [TitleFrame](references/elements/TitleFrame.md), [math authoring](references/guides/math.md),

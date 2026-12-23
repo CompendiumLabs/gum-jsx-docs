@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { delimiter, dirname, join, relative } from 'node:path'
 import * as core from '@gum-jsx/core'
 import * as math from '@gum-jsx/math'
+import * as net from '@gum-jsx/net'
 import { buildSkillFiles, getElements, getGuides, getGallery, packageRoot, promptDir } from '../src'
 
 const scratch = mkdtempSync(join(tmpdir(), 'gum-jsx-skill-test-'))
@@ -88,7 +89,7 @@ test('every complete JSX example in the maintained prompts renders with the curr
   let examples = 0
   for (const file of readdirSync(promptDir).filter(file => file.endsWith('.md'))) {
     const markdown = readFileSync(join(promptDir, file), 'utf8')
-    let scope: Record<string, unknown> = { ...math }
+    let scope: Record<string, unknown> = { ...math, ...net }
     for (const match of markdown.matchAll(/^```jsx\n([\s\S]*?)^```/gm)) {
       if (file === 'cli.md' && match[1] === deckPrelude) {
         expect(deckExamples).toHaveLength(2)

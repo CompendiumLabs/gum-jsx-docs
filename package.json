@@ -33,6 +33,7 @@
     "@gum-jsx/core": "2.1.0",
     "@gum-jsx/math": "2.1.0",
     "@gum-jsx/maps": "2.1.0",
+    "@gum-jsx/net": "2.1.0",
     "@gum-jsx/mp4": "2.1.0",
     "mitata": "1.0.34",
     "typescript": "^7"

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { Element, Evaluator, layout_element, render_element, render_svg } from '@gum-jsx/core'
 import * as math from '@gum-jsx/math'
 import * as maps from '@gum-jsx/maps'
+import * as net from '@gum-jsx/net'
 import type { BenchmarkSetup } from './runner'
 
 const directory = fileURLToPath(new URL('../../demos/', import.meta.url))
@@ -17,7 +18,7 @@ for (const file of files) {
   const name = file.replace(/\.jsx$/, '')
   const prepare = () => {
     const source = readFileSync(`${directory}/${file}`, 'utf8')
-    const evaluator = new Evaluator({ scope: { ...math, ...maps } })
+    const evaluator = new Evaluator({ scope: { ...math, ...maps, ...net } })
     const evaluate = (): Element => {
       const element = evaluator.evaluate(source, { name: file })
       if (!(element instanceof Element)) throw new Error(`${file}: expected an element`)
