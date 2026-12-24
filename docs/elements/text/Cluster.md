@@ -15,10 +15,10 @@ description: "Group nodes into a titled, bordered subgraph inside Flow."
 | `border-radius` | `em(0.5)` | Rounded corner radius, as in **Box** |
 | `background` | — | Cluster background paint |
 
-**Cluster** groups member nodes into a contiguous visual stage inside
-[Flow](./Flow.md). Flow keeps a cluster's members together within each rank,
-reserves clearance for its `padding` and `title`, and draws the surrounding
-frame behind the nodes and edges.
+Place **Cluster** directly inside [Flow](./Flow.md). Its frame spans the ranks
+occupied by its members. Flow reserves room for the widest row of members,
+internal labels, title, padding and border. Font and paint props inherit to
+members. For a graph with its own layout and ID scope, use a nested Flow.
 
 Style the generated header with `title-*` scoped props such as `title-color`,
 `title-font-size`, `title-background`, `title-padding`, and

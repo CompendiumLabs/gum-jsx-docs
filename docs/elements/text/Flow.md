@@ -7,32 +7,43 @@ description: "Automatically rank, order, cluster, and connect identified element
 
 | Property | Default | Meaning |
 |---|---|---|
-| `children` | — | Identified elements, **Cluster** subgraphs, and **Edge** connections |
-| `direction` | `"vertical"` | Main progression axis: `"vertical"`, `"horizontal"`, `"v"`, or `"h"` |
-| `reverse` | `false` | Reverse rank progression (bottom-to-top or right-to-left) |
-| `gap` | `em(1.25)` | Cross-axis gap between sibling nodes in the same rank |
-| `rank-gap` | `em(2.4)` | Main-axis gap between consecutive ranks |
-| `channel-gap` | `em(1.8)` | Spacing between parallel outer bypass corridors |
-| `border-radius` | `em(0.5)` | Default orthogonal bend radius, and outer frame radius when bordered |
-| `padding` | `0` | Outer frame padding, as in **Box** |
-| `background` | — | Outer background paint |
-| `border-width` / `border-color` | `0` / `"theme:border"` | Outer inside border |
-| `clip` | `false` | Clip painting to the outer frame |
+| `children` | — | Identified elements, [Cluster](./Cluster.md) groups and [Edge](./Edge.md) connections |
+| `direction` | `"vertical"` | Progress vertically (`"v"`) or horizontally (`"horizontal"`, `"h"`) |
+| `reverse` | `false` | Progress from bottom to top or right to left |
+| `gap` | `em(1.25)` | Minimum space between siblings across the flow |
+| `rank-gap` | `em(2.4)` | Minimum space between ranks along the flow |
+| `channel-gap` | `em(1.8)` | Space between outer routes |
+| `edge-radius` | `em(0.5)` | Corner radius for routed edges |
+| `edge-gap` | `px(2)` | Distance between node outlines and arrow endpoints |
+| `edge-curve` | `false` | Draw splines through the route |
+| `align` | `"start"` | Position the diagram inside a larger allocation |
+| `padding`, `background`, `border-*`, `clip` | As in **Box** | Decorate the outer frame |
 
-**Flow** measures its node subtrees and edge labels first, assigns hierarchical
-ranks from [Edge](./Edge.md) topology, packs [Cluster](./Cluster.md) subgraphs,
-and routes obstacle-avoiding connections automatically. Like [Node](./Node.md)
-inside [Network](./Network.md), any element with a nonempty `id` is a node,
-including rich cards containing [Latex](./Latex.md) formulas or [Plot](./Plot.md)
-charts.
+**Flow** lays out a directed graph. Give each node an `id` and connect the IDs
+with edges. [Node](./Node.md) provides a simple framed label. A card, a formula,
+a chart or a nested Flow can serve as a node too.
 
-Feedback cycles are broken automatically during rank assignment while retaining
-their authored edge directions and arrowheads. Edges spanning adjacent ranks
-distribute their attachment ports along the facing boundaries; edges spanning
-multiple ranks or carrying an explicit `side` route cleanly through staggered
-outer bypass corridors without crossing intermediate nodes.
+Flow measures the nodes at their natural sizes and assigns them to ranks
+from their connections. Set `rank` on a Node to choose its level explicitly.
+A feedback edge keeps its authored direction and arrowhead. Reversing the
+flow reverses the order of the ranks.
 
-Configure shared edge defaults with `edge-*` scoped props such as `edge-radius`,
-`edge-curve`, or `edge-head-size`; individual edges override them. Like Network,
-each Flow establishes its own ID scope: giving a nested Flow an `id` makes it a
-single node of an enclosing Flow or Network while keeping its inner IDs private.
+Each cluster reserves a band across the ranks its members occupy. Titles
+and edge labels participate in sizing. Parallel labels have separate slots
+between ranks. A long edge travels around the outside of the diagram. Use
+`side="left"` or `"right"` for a vertical flow, or `"top"` or `"bottom"`
+for a horizontal flow, to choose a bypass. Routes can cross one another.
+
+Use `edge-*` props for shared defaults. For instance, `edge-radius={0}`
+makes sharp turns while `border-radius` controls the outer frame. Each edge
+can override the defaults with its own `radius`, `head-size`, `stroke` and
+other arrow options.
+
+Fractional `gap` and `channel-gap` use the established inner dimension across
+the flow. Fractional `rank-gap` uses the dimension along it. With natural
+dimensions, use px or em lengths. Set `fit` on the Flow to shrink the entire
+diagram to fit an offer.
+
+A nested Flow has its own ID scope. Its `id` identifies the whole diagram in
+the enclosing Flow or [Network](./Network.md). Use Network when you want
+explicit positions or intermediate edge points.
